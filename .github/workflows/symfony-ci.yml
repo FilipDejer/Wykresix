@@ -1,0 +1,41 @@
+name: Symfony CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  symfony:
+    name: Symfony checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP and Composer
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.2'
+          extensions: ctype, iconv, xml
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate and install Composer dependencies
+        run: |
+          composer validate --no-check-publish
+          composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Check PHP syntax
+        run: git ls-files -z -- '*.php' bin/console | xargs -0 -r -I '{}' php -l './{}'
+
+      - name: Check Symfony configuration
+        run: |
+          php bin/console lint:yaml config
+          php bin/console lint:container

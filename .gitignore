@@ -3,12 +3,14 @@
 /node_modules/
 /var/
 /public/bundles/
+/config/reference.php
 
 # Local configuration and credentials
 /.env.local
 /.env.local.php
 /.env.*.local
 /auth.json
+/config/secrets/prod/prod.decrypt.private.php
 
 # Local SQLite databases and journal files
 *.sqlite

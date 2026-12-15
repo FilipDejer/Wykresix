@@ -8,6 +8,23 @@ PHP, Symfony, Twig, Stimulus, Doctrine ORM i SQLite.
 
 ## Uruchomienie lokalne
 
-Repozytorium zawiera pliki startowe projektu. Instrukcja instalacji zależności i uruchomienia aplikacji pojawi się wraz z konfiguracją Symfony w PW-2. Instrukcja przygotowania bazy SQLite pojawi się wraz z migracjami w PW-4.
+### Wymagania
+
+- PHP 8.2 lub nowsze z włączonymi rozszerzeniami Ctype, iconv, PCRE, Session, SimpleXML, Tokenizer i XML.
+- Composer 2.
+
+### Instalacja i start
+
+Wykonaj poniższe polecenia w katalogu repozytorium.
+
+```sh
+composer install
+php bin/console about
+php -S 127.0.0.1:8000 -t public
+```
+
+Jeśli używasz przenośnego Composera, zastąp `composer install` poleceniem `php ścieżka/do/composer.phar install`.
+
+Otwórz [http://127.0.0.1:8000](http://127.0.0.1:8000). Odpowiedź `Wykresix` oznacza, że Symfony obsługuje żądania HTTP. Zatrzymaj serwer skrótem `Ctrl+C`.
 
 Dane dostępowe i inne sekrety zapisuj w lokalnym pliku `.env.local`.

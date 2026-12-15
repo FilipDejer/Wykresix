@@ -39,3 +39,4 @@ jobs:
         run: |
           php bin/console lint:yaml config
           php bin/console lint:container
+          php bin/console lint:twig templates

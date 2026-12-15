@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="home">
+        <h1>Wykresix</h1>
+
+        <div {{ stimulus_controller('disclosure') }}>
+            <button type="button" aria-expanded="false" aria-controls="about-project" {{ stimulus_action('disclosure', 'toggle', 'click') }}>
+                O projekcie
+            </button>
+            <p id="about-project" hidden {{ stimulus_target('disclosure', 'content') }}>
+                Wykresix służy do zapisywania wyników testów i porównywania ich ze statystykami zbiorczymi.
+            </p>
+        </div>
+    </main>
+{% endblock %}

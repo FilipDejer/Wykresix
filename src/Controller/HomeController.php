@@ -2,14 +2,15 @@
 
 namespace App\Controller;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class HomeController
+final class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function __invoke(): Response
     {
-        return new Response('Wykresix', headers: ['Content-Type' => 'text/plain; charset=UTF-8']);
+        return $this->render('home/index.html.twig');
     }
 }

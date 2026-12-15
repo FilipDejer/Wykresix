@@ -23,7 +23,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.2'
-          extensions: ctype, iconv, xml
+          extensions: ctype, iconv, xml, pdo_sqlite
           coverage: none
           tools: composer:v2
 
@@ -40,3 +40,14 @@ jobs:
           php bin/console lint:yaml config
           php bin/console lint:container
           php bin/console lint:twig templates
+
+      - name: Check SQLite migrations and sample results
+        env:
+          APP_ENV: test
+        run: |
+          php bin/console doctrine:migrations:migrate -n
+          php bin/console doctrine:schema:validate
+          php bin/console app:seed
+          php bin/console app:seed
+          php tests/database.php
+          php bin/console doctrine:migrations:migrate 0 -n
